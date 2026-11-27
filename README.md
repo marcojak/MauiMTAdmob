@@ -2,8 +2,8 @@
 # MauiMTAdmob
 
 #### Package name: Plugin.MauiMTAdmob
-#### Latest version: 3.0.0 ([what's new](CHANGELOG.md)) - Android on the Google Mobile Ads Next-Gen SDK
-#### 2.x line: 2.6.0 (legacy Google Mobile Ads SDK on Android), still maintained
+#### Latest version: 3.1.0 ([what's new](CHANGELOG.md)) - banner fallback for slots AdMob can't fill; Android on the Google Mobile Ads Next-Gen SDK
+#### 2.x line: 2.6.1 (legacy Google Mobile Ads SDK on Android), still maintained
 #### Nuget link: https://www.nuget.org/packages/Plugin.MauiMTAdmob/
 #### Guide: https://hightouchinnovation.com/MMTAdmobGuide
 #### To buy the license visit https://hightouchinnovation.com/MMTAdmob
@@ -28,7 +28,7 @@ which Google has made the preferred SDK for Android. iOS keeps using the Google 
 because Google has not released a Next-Gen SDK for iOS.
 
 **The public API is the same as in 2.x.** To update:
-1. Update `Plugin.MauiMTAdmob` to 3.0.0.
+1. Update `Plugin.MauiMTAdmob` to 3.x.
 2. Raise your Android `SupportedOSPlatformVersion` to `24.0` in your app's csproj.
 3. Leave your code as it is.
 
@@ -50,15 +50,18 @@ See the [changelog](CHANGELOG.md) for the full list.
 ## Sample
 [MMTAdmobS10](MMTAdmobS10) is a complete .NET 10 sample app showing every ad type, consent and App Tracking Transparency.
 Its license key only works with the sample's own application ID: replace it with yours.
+Built with a [BeeAppie](https://beeappie.com) test key (`dotnet build -p:BeeAppieAppKey=bak_test_…`), it also has a
+*BeeAppie promos* page: a banner that never fills, so a promo of your apps shows in its slot.
 
 If you are looking for the Xamarin version of this plugin, you can visit: [MTAdmob](https://github.com/marcojak/MTAdmob)
 
-## Current Status (Version 3.0.0)
+## Current Status (Version 3.1.0)
 
 |                       | **Android** | **iOS** | **Windows** | **Mac** |
 |-----------------------|:-------------:|:---------:|:---------:|:---------:|
 | Banner                |     :heavy_check_mark:     |   :heavy_check_mark:      |    :x:  |    :x:  |
 | Collapsible Banner    |     :heavy_check_mark:     |   :heavy_check_mark:      |    :x:  |    :x:  |
+| Banner fallback (3.1) |     :heavy_check_mark:     |   :heavy_check_mark:      |    :x:  |    :x:  |
 | Interstitial          |     :heavy_check_mark:     |  :heavy_check_mark:       |    :x:  |    :x:  |
 | Rewarded              |    :heavy_check_mark:    |    :heavy_check_mark:     |    :x:  |    :x:  |
 | Rewarded Interstitial |   :heavy_check_mark:    |    :heavy_check_mark:  |    :x:  |    :x:  |
@@ -87,6 +90,33 @@ If you are looking for the Xamarin version of this plugin, you can visit: [MTAdm
 |  				  | 						   | OnUserEarnedReward   | OnUserEarnedReward||
 
 *Only supported on iOS
+
+## Banner fallback (3.1.0)
+When AdMob can't fill a banner, show your own view in its slot instead, for example a promotion of your other
+apps. Free and licensed versions.
+
+```csharp
+CrossMauiMTAdmob.Current.BannerFallback = new MyFallback(); // implements IMTBannerFallback
+```
+
+The AdMob view is destroyed while your view shows (nothing is requested out of sight), the slot keeps a fixed
+height, and a fresh AdMob view is tried after 60 s, then 2 and 5 min, only while the banner is on screen and
+the app is in the foreground. `UseFallback="False"` keeps one banner AdMob only. Full guide:
+[Banner fallback](https://hightouchinnovation.com/MMTAdmobGuide).
+
+Also in 3.1: `AdSize` defaults to `AnchoredAdaptive` on both platforms (set `AdSize="Banner"` for the old
+Android 320x50), hidden banners load only once visible, and debug mode logs each banner request.
+
+## Works well with BeeAppie
+[BeeAppie](https://beeappie.com) fills empty banner slots with promos of your own apps, through this fallback.
+Add the package `BeeAppie.Maui.MTAdmob` and one line in `MauiProgram.cs`; your pages don't change:
+
+```csharp
+builder.UseMauiApp<App>().UseMauiMTAdmob().UseBeeAppie("your-app-key").UseBeeAppiePromos();
+```
+
+BeeAppie picks the promo, counts views and taps, and lets you choose in its dashboard which promos show. Guide:
+[Promos in empty AdMob banners](https://beeappie.com/docs/admob).
 
 ## Ad revenue, Ad Inspector, privacy and targeting (3.0.0)
 - `OnAdPaid`: impression-level ad revenue for every format (format, ad unit, value, currency, precision, ad source).
@@ -121,6 +151,9 @@ Without this key iOS never shows the dialog and tracking is always denied.
 
 ### Consent form not showing?
 Turn on debug mode (`debugMode: true` in `Init`, or `CrossMauiMTAdmob.Current.DebugMode = true`). The plugin then logs each step of the consent flow, prefixed with `[MauiMTAdmob]`, so you can tell a form that was not required from one that failed.
+
+With `SkipConsent = true` and `initialiseConsentAtStartup: false`, ads don't start until your app calls
+`CrossMauiMTAdmob.Current.InitialiseConsent()` (after your own consent flow); in debug mode the plugin says so.
 
 ### Testing on Windows
 

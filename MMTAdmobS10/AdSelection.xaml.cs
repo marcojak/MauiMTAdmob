@@ -11,6 +11,9 @@ public partial class AdSelection : ContentPage
     public AdSelection()
     {
         InitializeComponent();
+#if BEEAPPIE
+        BeeAppieButton.IsVisible = true;
+#endif
     }
 
     private void AdMobButton(object? sender, EventArgs e)
@@ -21,5 +24,12 @@ public partial class AdSelection : ContentPage
     private void AdManagerButton(object? sender, EventArgs e)
     {
         Navigation.PushAsync(new AdMPage());
+    }
+
+    private void BeeAppieButtonClicked(object? sender, EventArgs e)
+    {
+#if BEEAPPIE
+        Navigation.PushAsync(new BeeAppiePromosPage());
+#endif
     }
 }

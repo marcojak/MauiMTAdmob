@@ -10,6 +10,7 @@
             <StackLayout VerticalOptions="CenterAndExpand" Spacing="25" Margin="20">
                 <Button Text="Admob" Clicked="AdMobButton"/>
                 <Button Text="Ad Manager" Clicked="AdManagerButton"/>
+                <Button x:Name="BeeAppieButton" Text="BeeAppie promos" Clicked="BeeAppieButtonClicked" IsVisible="False"/>
             </StackLayout>
         </StackLayout>
     </ContentPage.Content>
