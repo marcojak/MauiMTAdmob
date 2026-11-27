@@ -2,6 +2,29 @@
 
 Release notes for [Plugin.MauiMTAdmob](https://www.nuget.org/packages/Plugin.MauiMTAdmob/).
 
+## 3.1.0
+
+Banner fallback: show your own view (for example a promotion of your other apps) in a banner slot AdMob could not fill.
+
+- New: `CrossMauiMTAdmob.Current.BannerFallback` takes an `IMTBannerFallback` (free and licensed versions). When a banner fails before it has shown an ad, the AdMob view is destroyed and your view shows in the same slot at a fixed height; after 60 s (then 2 and 5 min) a fresh AdMob view is tried in the visible slot. No retries while the app is in the background or the banner is off screen. AdMob and the fallback are never shown together.
+- New: `MTAdView.UseFallback` (default `true`) turns the fallback off for one banner.
+- Changed: `MTAdView.AdSize` now defaults to `AnchoredAdaptive` (full width) on both platforms. Android used to default to a fixed 320x50; set `AdSize="Banner"` to keep that. Android uses Google's large anchored adaptive size, iOS the standard one, so the heights differ.
+- Changed: the banner's native view is now a container holding Google's `AdView` / `GADBannerView`. Code that cast the handler's `PlatformView` to `AdView` or `GADBannerView` needs updating; nothing else changes without a fallback.
+- Fixed (Android and iOS): banners hidden with `IsVisible = false` no longer load automatically (on start, SDK ready or consent); they load when they become visible. Requesting ads nobody can see is against AdMob's rules.
+- Fixed (iOS): `MTAdView.AdSize` was ignored (always anchored adaptive); fixed sizes (`Banner`, `LargeBanner`, `MediumRectangle`, `FullBanner`, `Leaderboard`) and `InlineAdaptive` now apply.
+- Fixed (iOS): a banner shown after being hidden no longer fails with "Invalid ad width or height." (code 0).
+- Fixed (Android): a banner that loads into a slot already on screen could lose its `AdsImpression` and `OnAdPaid` events (the SDK reported them before the plugin had set the ad's callbacks).
+- Fixed (Android and iOS): a banner whose load or consent callback arrived after its page closed no longer crashes ("VirtualView cannot be null here").
+- Fixed (Android and iOS): an ad narrower than its slot (e.g. 320x50 on a tablet) is centred instead of sitting at the left.
+- New (debug mode): the console says when ads are not started because `SkipConsent` is on and `initialiseConsentAtStartup` is off (ads then start when the app calls `InitialiseConsent()`), and logs each banner request (`[MauiMTAdmob] Banner request: <ad unit>`); on Android also each banner impression and click the SDK reports.
+
+## 2.6.1
+
+- Fixed (Android and iOS): banners hidden with `IsVisible = false` no longer load automatically (on start, SDK ready or consent); they load when they become visible. Requesting ads nobody can see is against AdMob's rules.
+- Fixed (iOS): a banner shown after being hidden no longer fails with "Invalid ad width or height." (code 0).
+- New (debug mode): the console says when ads are not started because `SkipConsent` is on and `initialiseConsentAtStartup` is off (ads then start when the app calls `InitialiseConsent()`).
+- The banner fallback of 3.1.0 is not part of 2.x.
+
 ## 3.0.0
 
 Android moves to Google's [Mobile Ads Next-Gen SDK](https://developers.google.com/admob/android/next-gen). The public API is unchanged: update the package, raise your Android `SupportedOSPlatformVersion` to `24.0`, and keep your code as it is. The 2.x line, on the legacy SDK, is still maintained for apps that cannot move yet.
