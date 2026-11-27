@@ -107,16 +107,33 @@ the app is in the foreground. `UseFallback="False"` keeps one banner AdMob only.
 Also in 3.1: `AdSize` defaults to `AnchoredAdaptive` on both platforms (set `AdSize="Banner"` for the old
 Android 320x50), hidden banners load only once visible, and debug mode logs each banner request.
 
-## Works well with BeeAppie
-[BeeAppie](https://beeappie.com) fills empty banner slots with promos of your own apps, through this fallback.
-Add the package `BeeAppie.Maui.MTAdmob` and one line in `MauiProgram.cs`; your pages don't change:
+## BeeAppie promotions
+If you'd rather not build your own fallback view, [BeeAppie](https://beeappie.com) gives you a ready-made one:
+banner slots AdMob couldn't fill show promotions of your own apps, which you create and change from the
+BeeAppie dashboard without updating your app.
+
+* **Promotions of your other apps** in every empty banner, linking to their store pages.
+* **Control from the dashboard**: choose which promotions show, leave some out or turn them off, with no app update.
+* **Views and taps counted** for each promotion.
+* **Clearly labelled** with BeeAppie's own "Also by us" label, at the slot's height, never styled like a Google ad.
+* **No consent needed**: promotions send no user, device or advertising ID and store nothing on the device.
+
+Set it up:
+1. Create an account at [beeappie.com](https://beeappie.com), add your app and copy its app key.
+2. Add the NuGet package [BeeAppie.Maui.MTAdmob](https://www.nuget.org/packages/BeeAppie.Maui.MTAdmob).
+3. In `MauiProgram.cs`, after `UseMauiMTAdmob`:
 
 ```csharp
-builder.UseMauiApp<App>().UseMauiMTAdmob().UseBeeAppie("your-app-key").UseBeeAppiePromos();
+builder
+    .UseMauiApp<App>()
+    .UseMauiMTAdmob()
+    .UseBeeAppie("your-app-key")
+    .UseBeeAppiePromos();
 ```
 
-BeeAppie picks the promo, counts views and taps, and lets you choose in its dashboard which promos show. Guide:
-[Promos in empty AdMob banners](https://beeappie.com/docs/admob).
+Every `MTAdView` then uses BeeAppie as its fallback, with the same rules as above; your pages don't change.
+Use the test key (`bak_test_…`) in debug builds: test promotions are marked "Test" and don't count.
+Full guide: [Promos in empty AdMob banners](https://beeappie.com/docs/admob).
 
 ## Ad revenue, Ad Inspector, privacy and targeting (3.0.0)
 - `OnAdPaid`: impression-level ad revenue for every format (format, ad unit, value, currency, precision, ad source).

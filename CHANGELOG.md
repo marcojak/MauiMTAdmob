@@ -4,8 +4,10 @@ Release notes for [Plugin.MauiMTAdmob](https://www.nuget.org/packages/Plugin.Mau
 
 ## 3.1.0
 
-Banner fallback: show your own view (for example a promotion of your other apps) in a banner slot AdMob could not fill.
+Self-promotion in empty banners, and support for BeeAppie promotions.
 
+- New: banner fallback. When AdMob can't fill a banner, show your own view in the slot instead of leaving it blank: a promotion of your other apps, a "Go Pro" offer, or anything you build.
+- New: support for [BeeAppie](https://beeappie.com) promotions. With the `BeeAppie.Maui.MTAdmob` package and one line in `MauiProgram.cs`, empty banners show promotions of your apps that you manage from the BeeAppie dashboard. Guide: [Promos in empty AdMob banners](https://beeappie.com/docs/admob).
 - New: `CrossMauiMTAdmob.Current.BannerFallback` takes an `IMTBannerFallback` (free and licensed versions). When a banner fails before it has shown an ad, the AdMob view is destroyed and your view shows in the same slot at a fixed height; after 60 s (then 2 and 5 min) a fresh AdMob view is tried in the visible slot. No retries while the app is in the background or the banner is off screen. AdMob and the fallback are never shown together.
 - New: `MTAdView.UseFallback` (default `true`) turns the fallback off for one banner.
 - Changed: `MTAdView.AdSize` now defaults to `AnchoredAdaptive` (full width) on both platforms. Android used to default to a fixed 320x50; set `AdSize="Banner"` to keep that. Android uses Google's large anchored adaptive size, iOS the standard one, so the heights differ.
