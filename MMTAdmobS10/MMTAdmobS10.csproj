@@ -97,7 +97,7 @@
          test key to turn it on: dotnet build -p:BeeAppieAppKey=bak_test_...  Without a key the sample is MTAdmob only. -->
     <PropertyGroup Condition="'$(BeeAppieAppKey)' != ''">
         <DefineConstants>$(DefineConstants);BEEAPPIE</DefineConstants>
-        <BeeAppieVersion Condition="'$(BeeAppieVersion)' == ''">1.0.2</BeeAppieVersion>
+        <BeeAppieVersion Condition="'$(BeeAppieVersion)' == ''">1.0.3</BeeAppieVersion>
     </PropertyGroup>
     <ItemGroup Condition="'$(BeeAppieAppKey)' != ''">
         <PackageReference Include="BeeAppie.Maui.MTAdmob" Version="$(BeeAppieVersion)" />
