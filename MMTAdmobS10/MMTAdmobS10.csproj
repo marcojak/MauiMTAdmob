@@ -93,8 +93,10 @@
         <PackageReference Include="Plugin.MauiMTAdmob" Version="3.1.0" />
     </ItemGroup>
 
-    <!-- Optional: BeeAppie promos in the banner slots AdMob can't fill (BeeAppie.Maui.MTAdmob). Build with your BeeAppie app's
-         test key to turn it on: dotnet build -p:BeeAppieAppKey=bak_test_...  Without a key the sample is MTAdmob only. -->
+    <!-- Optional: BeeAppie promos in the banner slots AdMob can't fill (BeeAppie.Maui.MTAdmob). To turn it on, put your
+         BeeAppie app's test key in BeeAppie.local.props next to this file (git-ignored; see the README), or build with
+         dotnet build -p:BeeAppieAppKey=bak_test_...  Without a key the sample is MTAdmob only. -->
+    <Import Project="BeeAppie.local.props" Condition="Exists('BeeAppie.local.props')" />
     <PropertyGroup Condition="'$(BeeAppieAppKey)' != ''">
         <DefineConstants>$(DefineConstants);BEEAPPIE</DefineConstants>
         <BeeAppieVersion Condition="'$(BeeAppieVersion)' == ''">1.0.3</BeeAppieVersion>

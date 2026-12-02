@@ -2,7 +2,7 @@
 # MauiMTAdmob
 
 #### Package name: Plugin.MauiMTAdmob
-#### Latest version: 3.1.0 ([what's new](CHANGELOG.md)) - banner fallback for slots AdMob can't fill; Android on the Google Mobile Ads Next-Gen SDK
+#### Latest version: 3.1.0 ([what's new](CHANGELOG.md)) - **added support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show promotions of your own apps ([see below](#empty-banners-promote-your-own-apps-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
 #### 2.x line: 2.6.1 (legacy Google Mobile Ads SDK on Android), still maintained
 #### Nuget link: https://www.nuget.org/packages/Plugin.MauiMTAdmob/
 #### Guide: https://hightouchinnovation.com/MMTAdmobGuide
@@ -50,8 +50,30 @@ See the [changelog](CHANGELOG.md) for the full list.
 ## Sample
 [MMTAdmobS10](MMTAdmobS10) is a complete .NET 10 sample app showing every ad type, consent and App Tracking Transparency.
 Its license key only works with the sample's own application ID: replace it with yours.
-Built with a [BeeAppie](https://beeappie.com) test key (`dotnet build -p:BeeAppieAppKey=bak_test_…`), it also has a
-*BeeAppie promos* page: a banner that never fills, so a promo of your apps shows in its slot.
+
+### Try BeeAppie promos in the sample (optional)
+Out of the box the sample is MTAdmob only. Give it your own BeeAppie key and it also gets a *BeeAppie promos* page:
+a banner that never fills, so you can see a promo of your apps take its slot.
+
+1. At [beeappie.com](https://beeappie.com), create an account and add two apps: one for the sample (it shows the
+   promos) and the app you want to promote, with its store links. Under **Promos**, create a promo for the second
+   app. It shows once BeeAppie has approved it.
+2. Copy the **test key** (`bak_test_…`) of the sample's app from its page in the dashboard.
+3. Create a file called `BeeAppie.local.props` in the `MMTAdmobS10` folder, next to `MMTAdmobS10.csproj`:
+
+   ```xml
+   <Project>
+     <PropertyGroup>
+       <BeeAppieAppKey>bak_test_your_key_here</BeeAppieAppKey>
+     </PropertyGroup>
+   </Project>
+   ```
+
+   The file is in `.gitignore`, so your key stays on your machine.
+4. Build and run as usual (Visual Studio, Rider or `dotnet build`). If your IDE had the project open already, reload it.
+   The first screen now has a **BeeAppie promos** button. To turn it off, delete the file and rebuild.
+
+From the command line, `dotnet build -p:BeeAppieAppKey=bak_test_…` does the same without the file.
 
 If you are looking for the Xamarin version of this plugin, you can visit: [MTAdmob](https://github.com/marcojak/MTAdmob)
 
@@ -61,7 +83,7 @@ If you are looking for the Xamarin version of this plugin, you can visit: [MTAdm
 |-----------------------|:-------------:|:---------:|:---------:|:---------:|
 | Banner                |     :heavy_check_mark:     |   :heavy_check_mark:      |    :x:  |    :x:  |
 | Collapsible Banner    |     :heavy_check_mark:     |   :heavy_check_mark:      |    :x:  |    :x:  |
-| Banner fallback (3.1) |     :heavy_check_mark:     |   :heavy_check_mark:      |    :x:  |    :x:  |
+| BeeAppie promos in empty banners (3.1) |     :heavy_check_mark:     |   :heavy_check_mark:      |    :x:  |    :x:  |
 | Interstitial          |     :heavy_check_mark:     |  :heavy_check_mark:       |    :x:  |    :x:  |
 | Rewarded              |    :heavy_check_mark:    |    :heavy_check_mark:     |    :x:  |    :x:  |
 | Rewarded Interstitial |   :heavy_check_mark:    |    :heavy_check_mark:  |    :x:  |    :x:  |
@@ -91,26 +113,13 @@ If you are looking for the Xamarin version of this plugin, you can visit: [MTAdm
 
 *Only supported on iOS
 
-## Banner fallback (3.1.0)
-When AdMob can't fill a banner, show your own view in its slot instead, for example a promotion of your other
-apps. Free and licensed versions.
+## Empty banners: promote your own apps with BeeAppie (3.1.0)
+When AdMob can't fill a banner (no fill, no network, a wrong ad unit), the slot normally stays empty: space on
+screen that earns nothing. From 3.1.0, MTAdmob supports [BeeAppie](https://beeappie.com), and that empty slot
+shows a promotion of your own apps instead. You create and change the promotions from the BeeAppie dashboard,
+without updating your app. It works with the free and the licensed version of the plugin.
 
-```csharp
-CrossMauiMTAdmob.Current.BannerFallback = new MyFallback(); // implements IMTBannerFallback
-```
-
-The AdMob view is destroyed while your view shows (nothing is requested out of sight), the slot keeps a fixed
-height, and a fresh AdMob view is tried after 60 s, then 2 and 5 min, only while the banner is on screen and
-the app is in the foreground. `UseFallback="False"` keeps one banner AdMob only. Full guide:
-[Banner fallback](https://hightouchinnovation.com/MMTAdmobGuide).
-
-Also in 3.1: `AdSize` defaults to `AnchoredAdaptive` on both platforms (set `AdSize="Banner"` for the old
-Android 320x50), hidden banners load only once visible, and debug mode logs each banner request.
-
-## BeeAppie promotions
-If you'd rather not build your own fallback view, [BeeAppie](https://beeappie.com) gives you a ready-made one:
-banner slots AdMob couldn't fill show promotions of your own apps, which you create and change from the
-BeeAppie dashboard without updating your app.
+<img src="docs/beeappie-promo-in-empty-banner.gif" width="300" alt="The sample's BeeAppie promos page: the AdMob banner fails and a BeeAppie promo of another app takes its slot">
 
 * **Promotions of your other apps** in every empty banner, linking to their store pages.
 * **Control from the dashboard**: choose which promotions show, leave some out or turn them off, with no app update.
@@ -119,7 +128,7 @@ BeeAppie dashboard without updating your app.
 * **No consent needed**: promotions send no user, device or advertising ID and store nothing on the device.
 
 Set it up:
-1. Create an account at [beeappie.com](https://beeappie.com), add your app and copy its app key.
+1. Create an account at [beeappie.com](https://beeappie.com), add your apps and copy the app key of the app with the banners.
 2. Add the NuGet package [BeeAppie.Maui.MTAdmob](https://www.nuget.org/packages/BeeAppie.Maui.MTAdmob).
 3. In `MauiProgram.cs`, after `UseMauiMTAdmob`:
 
@@ -131,9 +140,28 @@ builder
     .UseBeeAppiePromos();
 ```
 
-Every `MTAdView` then uses BeeAppie as its fallback, with the same rules as above; your pages don't change.
-Use the test key (`bak_test_…`) in debug builds: test promotions are marked "Test" and don't count.
-Full guide: [Promos in empty AdMob banners](https://beeappie.com/docs/admob).
+That's all: every `MTAdView` now falls back to BeeAppie, and your pages don't change. `UseFallback="False"` keeps
+one banner AdMob only. Use the test key (`bak_test_…`) in debug builds: test promotions are marked "Test" and
+don't count. Full guide: [Promos in empty AdMob banners](https://beeappie.com/docs/admob).
+
+How it works: the AdMob view is destroyed while the promotion shows (nothing is requested out of sight), the
+slot keeps a fixed height, and a fresh AdMob view is tried after 60 s, then 2 and 5 min, only while the banner
+is on screen and the app is in the foreground. AdMob ads always come first.
+
+The sample app shows it: build it with your BeeAppie test key (see [Sample](#sample)).
+
+### Alternative: your own fallback view
+If you'd rather draw the empty slot yourself, for example a "Go Pro" banner, implement `IMTBannerFallback`
+(BeeAppie uses this same hook, with the same rules):
+
+```csharp
+CrossMauiMTAdmob.Current.BannerFallback = new MyFallback(); // implements IMTBannerFallback
+```
+
+Full guide: [Banner fallback](https://hightouchinnovation.com/MMTAdmobGuide).
+
+Also in 3.1: `AdSize` defaults to `AnchoredAdaptive` on both platforms (set `AdSize="Banner"` for the old
+Android 320x50), hidden banners load only once visible, and debug mode logs each banner request.
 
 ## Ad revenue, Ad Inspector, privacy and targeting (3.0.0)
 - `OnAdPaid`: impression-level ad revenue for every format (format, ad unit, value, currency, precision, ad source).

@@ -368,3 +368,6 @@ FodyWeavers.xsd
 
 # macOS
 .DS_Store
+
+# Your BeeAppie test key for the sample (see README)
+BeeAppie.local.props
