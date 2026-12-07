@@ -99,7 +99,7 @@
     <Import Project="BeeAppie.local.props" Condition="Exists('BeeAppie.local.props')" />
     <PropertyGroup Condition="'$(BeeAppieAppKey)' != ''">
         <DefineConstants>$(DefineConstants);BEEAPPIE</DefineConstants>
-        <BeeAppieVersion Condition="'$(BeeAppieVersion)' == ''">1.0.3</BeeAppieVersion>
+        <BeeAppieVersion Condition="'$(BeeAppieVersion)' == ''">1.1.0</BeeAppieVersion>
     </PropertyGroup>
     <ItemGroup Condition="'$(BeeAppieAppKey)' != ''">
         <PackageReference Include="BeeAppie.Maui.MTAdmob" Version="$(BeeAppieVersion)" />
