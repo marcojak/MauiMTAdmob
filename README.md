@@ -2,7 +2,7 @@
 # MauiMTAdmob
 
 #### Package name: Plugin.MauiMTAdmob
-#### Latest version: 3.1.0 ([what's new](CHANGELOG.md)) - **added support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show app promos, of your other apps or other developers' apps ([see below](#empty-banners-show-app-promos-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
+#### Latest version: 3.1.1 ([what's new](CHANGELOG.md)) - **added support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show app promos, of your other apps or other developers' apps ([see below](#empty-banners-show-app-promos-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
 #### 2.x line: 2.6.1 (legacy Google Mobile Ads SDK on Android), still maintained
 #### Nuget link: https://www.nuget.org/packages/Plugin.MauiMTAdmob/
 #### Guide: https://hightouchinnovation.com/MMTAdmobGuide
@@ -77,7 +77,7 @@ From the command line, `dotnet build -p:BeeAppieAppKey=bak_test_…` does the sa
 
 If you are looking for the Xamarin version of this plugin, you can visit: [MTAdmob](https://github.com/marcojak/MTAdmob)
 
-## Current Status (Version 3.1.0)
+## Current Status (Version 3.1.1)
 
 |                       | **Android** | **iOS** | **Windows** | **Mac** |
 |-----------------------|:-------------:|:---------:|:---------:|:---------:|
@@ -147,7 +147,8 @@ don't count. Full guide: [Promos in empty AdMob banners](https://beeappie.com/do
 
 How it works: the AdMob view is destroyed while the promotion shows (nothing is requested out of sight), the
 slot keeps a fixed height, and a fresh AdMob view is tried after 60 s, then 2 and 5 min, only while the banner
-is on screen and the app is in the foreground. AdMob ads always come first.
+is on screen and the app is in the foreground. AdMob ads always come first. From 3.1.1 promos also fill the
+slot when consent couldn't be gathered (licensed version), for example when an ad blocker stops Google's consent server.
 
 The sample app shows it: build it with your BeeAppie test key (see [Sample](#sample)).
 

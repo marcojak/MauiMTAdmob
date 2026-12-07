@@ -2,6 +2,11 @@
 
 Release notes for [Plugin.MauiMTAdmob](https://www.nuget.org/packages/Plugin.MauiMTAdmob/).
 
+## 3.1.1
+
+- Fixed (Android and iOS, licensed version): the banner fallback, and so BeeAppie promos, now also shows when consent could not be gathered, for example when the network or an ad blocker (Pi-hole) stops Google's consent server on a first launch. Google's consent SDK then says ads can't be requested, so no AdMob request was made, the banner never failed and the slot stayed empty. No AdMob request is made in this case either: the fallback's `MTBannerFallbackRequest.Error` has the domain `MTAdmob.Consent`. Retries keep the fallback while consent is missing; once consent is set up (next launch, or `InitialiseConsent()`), AdMob is tried straight away.
+- New (debug mode): the console says when the banner fallback is asked (with the reason), when it returns no view, and when none is set or `UseFallback` is off.
+
 ## 3.1.0
 
 Self-promotion in empty banners, and support for BeeAppie promotions.
