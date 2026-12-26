@@ -186,7 +186,7 @@ namespace MMTAdmobSample10
         private void Current_OnRewardFailedToShow(object? sender, MTEventArgs e)
         {
             MyStack.Add(new Label { Text = "On Reward Failed To Show" });
-            Console.WriteLine($"Current_OnRewardFailedToShow: {e.ErrorCode} - {e.ErrorMessage}");
+            Console.WriteLine($"Current_OnRewardFailedToShow: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void Current_OnInterstitialClosed(object? sender, EventArgs e)
@@ -223,13 +223,13 @@ namespace MMTAdmobSample10
         {
             MyStack.Add(new Label { Text = "On Interstitial Failed To Load" });
             myLabel.Text = "Interstitial loaded: false";
-            Debug.WriteLine($"Current_OnInterstitialFailedToLoad: {e.ErrorCode} - {e.ErrorMessage}");
+            Debug.WriteLine($"Current_OnInterstitialFailedToLoad: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void Current_OnInterstitialFailedToShow(object? sender, MTEventArgs e)
         {
             MyStack.Add(new Label { Text = "On Interstitial Failed To Show" });
-            Console.WriteLine($"Current_OnInterstitialFailedToShow: {e.ErrorCode} - {e.ErrorMessage}");
+            Console.WriteLine($"Current_OnInterstitialFailedToShow: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void Current_OnRewardedAdLoaded(object? sender, EventArgs e)
@@ -242,7 +242,7 @@ namespace MMTAdmobSample10
         {
             MyStack.Add(new Label { Text = "On Rewarded Video Ad Failed To Load" });
             myLabel.Text = "Rewarded loaded: false";
-            Debug.WriteLine($"OnRewardedVideoAdFailedToLoad: {e.ErrorCode} - {e.ErrorMessage}");
+            Debug.WriteLine($"OnRewardedVideoAdFailedToLoad: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void NextPage(object sender, EventArgs e)
@@ -369,7 +369,7 @@ namespace MMTAdmobSample10
         private void MyAds_AdFailedToLoad(object sender, MTEventArgs e)
         {
             MyStack.Add(new Label { Text = "MyAds_AdFailedToLoad" });
-            Debug.WriteLine($"MyAds_AdFailedToLoad: {e.ErrorCode} - {e.ErrorMessage}");
+            Debug.WriteLine($"MyAds_AdFailedToLoad: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void MyAds_AdLoaded(object sender, EventArgs e)
@@ -480,13 +480,13 @@ namespace MMTAdmobSample10
         private void Current_OnAppOpenFailedToLoad(object? sender, MTEventArgs e)
         {
             MyStack.Add(new Label { Text = "On App Open Failed To Load" });
-            Debug.WriteLine($"Current_OnAppOpenFailedToLoad: {e.ErrorCode} - {e.ErrorMessage}");
+            Debug.WriteLine($"Current_OnAppOpenFailedToLoad: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void Current_OnAppOpenFailedToShow(object? sender, MTEventArgs e)
         {
             MyStack.Add(new Label { Text = "On App Open Failed To Show" });
-            Console.WriteLine($"Current_OnAppOpenFailedToShow: {e.ErrorCode} - {e.ErrorMessage}");
+            Console.WriteLine($"Current_OnAppOpenFailedToShow: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void Current_OnAppOpenImpression(object? sender, EventArgs e)
@@ -527,7 +527,7 @@ namespace MMTAdmobSample10
         private void Current_OnNativeAdFailedToLoad(object? sender, MTEventArgs e)
         {
             MyStack.Add(new Label { Text = "On Native Ad Failed To Load" });
-            Debug.WriteLine($"Current_OnNativeAdFailedToLoad: {e.ErrorCode} - {e.ErrorMessage}");
+            Debug.WriteLine($"Current_OnNativeAdFailedToLoad: {e.Reason} ({e.ErrorCode}) - {e.ErrorMessage}");
         }
 
         private void Current_OnNativeAdImpression(object? sender, EventArgs e)

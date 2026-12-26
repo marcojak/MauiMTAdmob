@@ -2,8 +2,8 @@
 # MauiMTAdmob
 
 #### Package name: Plugin.MauiMTAdmob
-#### Latest version: 3.1.1 ([what's new](CHANGELOG.md)) - **added support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show app promos, of your other apps or other developers' apps ([see below](#empty-banners-show-app-promos-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
-#### 2.x line: 2.6.1 (legacy Google Mobile Ads SDK on Android), still maintained
+#### Latest version: 3.2.0 ([what's new](CHANGELOG.md)) - **[why an ad failed](#why-an-ad-failed-320), the same on Android and iOS**; from 3.1, **support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show app promos, of your other apps or other developers' apps ([see below](#empty-banners-show-app-promos-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
+#### 2.x line: 2.6.2 (legacy Google Mobile Ads SDK on Android), still maintained
 #### Nuget link: https://www.nuget.org/packages/Plugin.MauiMTAdmob/
 #### Guide: https://hightouchinnovation.com/MMTAdmobGuide
 #### To buy the license visit https://hightouchinnovation.com/MMTAdmob
@@ -40,7 +40,7 @@ for 2.x keeps working on every 2.x release but does not unlock the licensed feat
 need a 3.x key. Perpetual ("Supporter") licences are valid for all versions, including 3.x.
 
 Behaviour differences on Android in 3.x:
-- `MTEventArgs.ErrorCode` keeps Google's numeric codes; `ErrorDomain` is now `com.google.android.libraries.ads.mobile.sdk`.
+- `MTEventArgs.ErrorCode` keeps Google's numeric codes (from 3.2, prefer [`Reason`](#why-an-ad-failed-320)); `ErrorDomain` is now `com.google.android.libraries.ads.mobile.sdk`.
 - Interstitials ignore the back key, as the Next-Gen SDK does.
 - `AnchoredAdaptive` and `Smart` banners use Google's large anchored adaptive size.
 - Ads loaded before the SDK has finished initialising are queued and loaded as soon as it is ready.
@@ -77,7 +77,7 @@ From the command line, `dotnet build -p:BeeAppieAppKey=bak_test_…` does the sa
 
 If you are looking for the Xamarin version of this plugin, you can visit: [MTAdmob](https://github.com/marcojak/MTAdmob)
 
-## Current Status (Version 3.1.1)
+## Current Status (Version 3.2.0)
 
 |                       | **Android** | **iOS** | **Windows** | **Mac** |
 |-----------------------|:-------------:|:---------:|:---------:|:---------:|
@@ -112,6 +112,42 @@ If you are looking for the Xamarin version of this plugin, you can visit: [MTAdm
 |  				  | 						   | OnUserEarnedReward   | OnUserEarnedReward||
 
 *Only supported on iOS
+
+## Why an ad failed (3.2.0)
+Every failure event (`AdsFailedToLoad`, `OnInterstitialFailedToLoad`, `OnRewardedFailedToShow`, ...) says why in
+`MTEventArgs.Reason`, with the same values on Android and iOS:
+
+```csharp
+CrossMauiMTAdmob.Current.OnInterstitialFailedToLoad += (sender, e) =>
+{
+    if (e.Reason == MTErrorReason.NoFill)
+    {
+        // No ad this time: try again later.
+    }
+};
+```
+
+| `Reason` | What it means |
+|---|---|
+| `NoFill` | Google had no ad this time. Normal now and then: try again later. If it always happens, check the ad unit id |
+| `Network` | Google could not be reached: no connection, or a blocker |
+| `Timeout` | Google took too long to answer |
+| `InvalidRequest` | The request is wrong, usually the ad unit id |
+| `InvalidAppId` | The AdMob app id is missing or wrong |
+| `Internal` | An error inside Google's SDK or servers |
+| `Mediation` | An error of a mediation network or its adapter |
+| `AlreadyUsed` | The ad was already shown: load a new one |
+| `NotReady` | The ad can't be shown yet, or doesn't fit the screen |
+| `AppNotInForeground` | The ad can't be shown while the app is in the background (Android) |
+| `Cancelled` | The request was cancelled (Android) |
+| `ConsentNotGathered` | No ad was requested, because consent could not be gathered (banner fallback) |
+| `ConsentFormUnavailable` | There is no consent form, or the message is not set up in AdMob (iOS) |
+| `Unknown` | Anything else |
+| `None` | No error |
+
+`ErrorCode` still has Google's own number, which differs between Android and iOS (no fill is 3 on Android and 1 on
+iOS), and `ErrorMessage` a technical text for your logs, not for your users. New reasons may be added later: treat the
+ones you don't handle like `Unknown`.
 
 ## Empty banners: show app promos with BeeAppie (3.1.0)
 When AdMob can't fill a banner (no fill, no network, a wrong ad unit), the slot normally stays empty: space on

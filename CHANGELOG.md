@@ -2,6 +2,15 @@
 
 Release notes for [Plugin.MauiMTAdmob](https://www.nuget.org/packages/Plugin.MauiMTAdmob/).
 
+## 3.2.0
+
+- New (Android and iOS): `MTEventArgs.Reason` says why an ad or the consent form failed, with the same values on both platforms: `NoFill`, `Network`, `Timeout`, `InvalidRequest`, `InvalidAppId`, `Internal`, `Mediation`, `AlreadyUsed`, `NotReady`, `AppNotInForeground`, `Cancelled`, `ConsentNotGathered`, `ConsentFormUnavailable`, `Unknown`, or `None` without an error. `ErrorCode`, `ErrorMessage` and `ErrorDomain` are still there. The banner fallback gets it too (`MTBannerFallbackRequest.Error.Reason`).
+- Fixed (Android): the consent failure events have an `ErrorCode` (it was always null).
+- Changed (iOS): `ErrorMessage` is the short text in every event (some had Google's long technical one). Debug mode prints the long one.
+- Android: Google Mobile Ads Next-Gen SDK 1.5.0 (`Xamarin.Google.Android.Libraries.Ads.Mobile.Sdk` 1.5.0.1). If your app references `Xamarin.AndroidX.Fragment.Ktx` itself, use 1.9.1 or later.
+- Fixed (iOS): a failed interstitial, rewarded or rewarded interstitial load is always reported. It was not when another ad had filled the cache meanwhile, or, for rewarded formats, when Google gave neither an ad nor an error.
+- Fixed (iOS): when Google gives no error, `ErrorCode` is -1 ("Unknown error"), as on Android. It was 0, which on iOS means "invalid request".
+
 ## 3.1.1
 
 - Fixed (Android and iOS, licensed version): the banner fallback, and so BeeAppie promos, now also shows when consent could not be gathered, for example when the network or an ad blocker (Pi-hole) stops Google's consent server on a first launch. Google's consent SDK then says ads can't be requested, so no AdMob request was made, the banner never failed and the slot stayed empty. No AdMob request is made in this case either: the fallback's `MTBannerFallbackRequest.Error` has the domain `MTAdmob.Consent`. Retries keep the fallback while consent is missing; once consent is set up (next launch, or `InitialiseConsent()`), AdMob is tried straight away.
@@ -24,6 +33,12 @@ Self-promotion in empty banners, and support for BeeAppie promotions.
 - Fixed (Android and iOS): a banner whose load or consent callback arrived after its page closed no longer crashes ("VirtualView cannot be null here").
 - Fixed (Android and iOS): an ad narrower than its slot (e.g. 320x50 on a tablet) is centred instead of sitting at the left.
 - New (debug mode): the console says when ads are not started because `SkipConsent` is on and `initialiseConsentAtStartup` is off (ads then start when the app calls `InitialiseConsent()`), and logs each banner request (`[MauiMTAdmob] Banner request: <ad unit>`); on Android also each banner impression and click the SDK reports.
+
+## 2.6.2
+
+- Changed (iOS): `ErrorMessage` is the short text in every event (some had Google's long technical one). Debug mode prints the long one.
+- Fixed (iOS): a failed interstitial, rewarded or rewarded interstitial load is always reported. It was not when another ad had filled the cache meanwhile, or, for rewarded formats, when Google gave neither an ad nor an error.
+- Fixed (iOS): when Google gives no error, `ErrorCode` is -1 ("Unknown error"), as on Android. It was 0, which on iOS means "invalid request".
 
 ## 2.6.1
 

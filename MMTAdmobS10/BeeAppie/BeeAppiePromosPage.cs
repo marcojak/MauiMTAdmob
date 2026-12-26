@@ -21,7 +21,7 @@ public class BeeAppiePromosPage : ContentPage
         // An ad unit that doesn't exist: every request fails, like a no-fill.
         var banner = new MTAdView { AdsId = "ca-app-pub-3940256099942544/0000000000" };
         banner.AdsLoaded += (_, _) => Log("AdMob: banner loaded");
-        banner.AdsFailedToLoad += (_, e) => Log($"AdMob: no banner ({e.ErrorCode}), a BeeAppie promo takes the slot");
+        banner.AdsFailedToLoad += (_, e) => Log($"AdMob: no banner ({e.Reason}), a BeeAppie promo takes the slot");
 
         var useTestUnit = new Button { Text = "Use Google's test banner (fills)" };
         useTestUnit.Clicked += (_, _) =>
