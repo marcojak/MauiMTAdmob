@@ -10,6 +10,10 @@ public class MainActivity : MauiAppCompatActivity
 {
     protected override void OnCreate(Bundle savedInstanceState)
     {
+        // Unattended run of every ad format; see SelfTest.cs. It must run before base.OnCreate,
+        // which creates the MAUI window and so decides which page is shown.
+        SelfTest.Configure(null, Intent?.GetStringExtra("selftest"));
+
         base.OnCreate(savedInstanceState);
 
         string appId = "ca-app-pub-3940256099942544~3347511713";
@@ -20,6 +24,13 @@ public class MainActivity : MauiAppCompatActivity
         string NATIVEADS_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110";
         bool enableOpenAds = false;
         bool initialiseConsentAtStartup = true;
+        if (SelfTest.IsEnabled)
+            enableOpenAds = true; // so the app-open step has something to test
+
+        // Self-test option "reset": forget the saved consent before Init asks for it, so the form is shown again.
+        if (SelfTest.ResetConsent)
+            Xamarin.Google.UserMesssagingPlatform.UserMessagingPlatform.GetConsentInformation(this)?.Reset();
+
         //If you have a license code:
             
         //CrossMauiMTAdmob.Current.SkipConsent = true;

@@ -18,6 +18,9 @@ public partial class App : Application
         CrossMauiMTAdmob.Current.TestDevices = new List<string>() { };
 
         //return new Window(new MainPage());
+        if (SelfTest.IsEnabled)
+            return new Window(SelfTest.BannerOnly ? new BannerDeviceTestPage() : new SelfTestPage());
+
         return new Window(new NavigationPage(new AdSelection()));
     }
 }

@@ -26,6 +26,11 @@ public partial class AdSelection : ContentPage
         Navigation.PushAsync(new AdMPage());
     }
 
+    private void BannerFallbackButton(object? sender, EventArgs e)
+    {
+        Navigation.PushAsync(new BannerFallbackPage());
+    }
+
     private void BeeAppieButtonClicked(object? sender, EventArgs e)
     {
 #if BEEAPPIE

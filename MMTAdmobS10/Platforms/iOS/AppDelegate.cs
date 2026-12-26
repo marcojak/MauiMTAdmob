@@ -20,10 +20,21 @@ public class AppDelegate : MauiUIApplicationDelegate
         bool debugMode = true;
         bool handleTrackingAuthorization = true;
         
+        // Unattended run of every ad format; see SelfTest.cs.
+        SelfTest.Configure(NSProcessInfo.ProcessInfo.Arguments);
+
         //If you have a license code and for some reason you want to skip the consent dialog or it doesn't work for you, uncomment the line below:
         //CrossMauiMTAdmob.Current.SkipConsent = true;
         
+        // Self-test option "reset": forget the saved consent before it is asked for, so the form is shown again
+        // (the self-test page then calls InitialiseConsent).
+        if (SelfTest.ResetConsent)
+            initialiseConsentAtStartup = false;
+
         CrossMauiMTAdmob.Current.Init(license, NATIVEADS_AD_UNIT_ID, OPENADS_AD_UNIT_ID, areOpenAdsEnabled, false, deviceIds, Plugin.MauiMtAdmob.Extra.DebugGeography.DEBUG_GEOGRAPHY_EEA, initialiseConsentAtStartup, debugMode, handleTrackingAuthorization);
+
+        if (SelfTest.ResetConsent)
+            CrossMauiMTAdmob.Current.Reset();
     }
 
     public override void OnActivated(UIApplication application)

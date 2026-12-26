@@ -51,6 +51,21 @@ See the [changelog](CHANGELOG.md) for the full list.
 [MMTAdmobS10](MMTAdmobS10) is a complete .NET 10 sample app showing every ad type, consent and App Tracking Transparency.
 Its license key only works with the sample's own application ID: replace it with yours.
 
+### Test every ad format in one go
+The sample has a self-test that loads and shows every ad format with Google's test ads, and writes the results to the
+screen and the log (`[MTSelfTest] RESULT ...`). Start it with a launch option:
+
+```sh
+# Android (your package/activity: adb shell cmd package resolve-activity --brief com.hightouch.mmtadmobsample9)
+adb shell am start -n <package>/<activity> --es selftest show
+# iOS simulator
+xcrun simctl launch --console-pty booted com.hightouch.mmtadmobsample9 --self-test=show
+```
+
+Options, separated by commas: `show` also shows the full-screen ads (close them yourself on Android), `reset` forgets the
+saved consent so the consent form is shown again, `skipconsent` runs without the plugin's consent, and `banner` tests only
+banners and the banner fallback (about 12 minutes). See [SelfTest.cs](MMTAdmobS10/SelfTest.cs).
+
 ### Try BeeAppie promos in the sample (optional)
 Out of the box the sample is MTAdmob only. Give it your own BeeAppie key and it also gets a *BeeAppie promos* page:
 a banner that never fills, so you can see a promo of your apps take its slot.

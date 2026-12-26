@@ -82,7 +82,28 @@ namespace MMTAdmobSample10
                 CrossMauiMTAdmob.Current.OnConsentFormDismissed += Current_OnConsentFormDismissed;
                 CrossMauiMTAdmob.Current.OnConsentInfoUpdateSuccess += Current_OnConsentInfoUpdateSuccess;
                 CrossMauiMTAdmob.Current.OnConsentInfoUpdateFailure += Current_OnConsentInfoUpdateFailure;
+
+                CrossMauiMTAdmob.Current.OnAdPaid += Current_OnAdPaid;
+                CrossMauiMTAdmob.Current.OnAdInspectorClosed += Current_OnAdInspectorClosed;
             }
+        }
+
+        private void Current_OnAdPaid(object? sender, MTPaidEventArgs e)
+        {
+            // Impression-level ad revenue: forward this to your analytics (e.g. Firebase ad_impression).
+            MyStack.Add(new Label { Text = $"On Ad Paid: {e.AdFormat} {e.Value} {e.CurrencyCode} ({e.Precision})" });
+            Debug.WriteLine($"Current_OnAdPaid: {e.AdFormat} {e.AdUnitId} {e.ValueMicros} {e.CurrencyCode} {e.Precision} {e.AdSourceName} {e.ResponseId}");
+        }
+
+        private void Current_OnAdInspectorClosed(object? sender, MTEventArgs e)
+        {
+            MyStack.Add(new Label { Text = e.ErrorCode == null ? "Ad Inspector closed" : $"Ad Inspector error: {e.ErrorMessage}" });
+            Debug.WriteLine($"Current_OnAdInspectorClosed: {e.ErrorCode} - {e.ErrorMessage}");
+        }
+
+        private void OpenAdInspector(object? sender, EventArgs e)
+        {
+            CrossMauiMTAdmob.Current.OpenAdInspector();
         }
 
         private void Current_OnConsentInfoUpdateFailure(object sender, MTEventArgs e)
@@ -157,6 +178,9 @@ namespace MMTAdmobSample10
             CrossMauiMTAdmob.Current.OnConsentFormDismissed -= Current_OnConsentFormDismissed;
             CrossMauiMTAdmob.Current.OnConsentInfoUpdateSuccess -= Current_OnConsentInfoUpdateSuccess;
             CrossMauiMTAdmob.Current.OnConsentInfoUpdateFailure -= Current_OnConsentInfoUpdateFailure;
+
+            CrossMauiMTAdmob.Current.OnAdPaid -= Current_OnAdPaid;
+            CrossMauiMTAdmob.Current.OnAdInspectorClosed -= Current_OnAdInspectorClosed;
         }
 
         private void Current_OnRewardImpression(object? sender, EventArgs e)

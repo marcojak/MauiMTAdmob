@@ -179,6 +179,11 @@
                                     Style="{StaticResource SecondaryButtonStyle}" 
                                     Grid.Column="2"/>
                         </Grid>
+
+                        <!-- Debugging: Google's Ad Inspector (test devices only) -->
+                        <Button Text="Open Ad Inspector" 
+                                Clicked="OpenAdInspector" 
+                                Style="{StaticResource SecondaryButtonStyle}"/>
                     </StackLayout>
                 </Border>
                 
