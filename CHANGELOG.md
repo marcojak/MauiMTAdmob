@@ -2,6 +2,12 @@
 
 Release notes for [Plugin.MauiMTAdmob](https://www.nuget.org/packages/Plugin.MauiMTAdmob/).
 
+## 3.3.0
+
+- New (Android and iOS, free and licensed versions): `AutoRefreshExpiringAds` keeps an interstitial, rewarded or rewarded interstitial ad ready (Ad Manager ones too). Google's ads can't be shown an hour after loading: with `CrossMauiMTAdmob.Current.AutoRefreshExpiringAds = true`, a loaded ad is replaced after 55 minutes, or on return to the app if it got old in the background. The old ad stays available until its replacement arrives; if none does, it is asked for again after 30 s, then longer, up to every 10 minutes. No requests in the background. The loaded event is raised only if the old ad had expired meanwhile. Off by default, as it makes ad requests of its own.
+- Fixed: an interstitial, rewarded or rewarded interstitial ad loaded over an hour ago (too old to show) still counted as loaded. An app that only loads an ad when none is loaded kept it, and it then failed to show. `IsInterstitialLoaded()`, `IsRewardedLoaded()` and the like, and the numbers of loaded ads, now leave out expired ads.
+- Fixed (Android, licensed version): `Reset()` did nothing when called before consent had been requested, for example with `initialiseConsentAtStartup: false`. It now clears the consent saved by earlier launches, so the form is shown again. `Reset()` is for testing only.
+
 ## 3.2.0
 
 - New (Android and iOS): `MTEventArgs.Reason` says why an ad or the consent form failed, with the same values on both platforms: `NoFill`, `Network`, `Timeout`, `InvalidRequest`, `InvalidAppId`, `Internal`, `Mediation`, `AlreadyUsed`, `NotReady`, `AppNotInForeground`, `Cancelled`, `ConsentNotGathered`, `ConsentFormUnavailable`, `Unknown`, or `None` without an error. `ErrorCode`, `ErrorMessage` and `ErrorDomain` are still there. The banner fallback gets it too (`MTBannerFallbackRequest.Error.Reason`).
@@ -33,6 +39,11 @@ Self-promotion in empty banners, and support for BeeAppie promotions.
 - Fixed (Android and iOS): a banner whose load or consent callback arrived after its page closed no longer crashes ("VirtualView cannot be null here").
 - Fixed (Android and iOS): an ad narrower than its slot (e.g. 320x50 on a tablet) is centred instead of sitting at the left.
 - New (debug mode): the console says when ads are not started because `SkipConsent` is on and `initialiseConsentAtStartup` is off (ads then start when the app calls `InitialiseConsent()`), and logs each banner request (`[MauiMTAdmob] Banner request: <ad unit>`); on Android also each banner impression and click the SDK reports.
+
+## 2.6.3
+
+- Fixed: an interstitial, rewarded or rewarded interstitial ad loaded over an hour ago (too old to show) still counted as loaded. An app that only loads an ad when none is loaded kept it, and it then failed to show. `IsInterstitialLoaded()`, `IsRewardedLoaded()` and the like, and the numbers of loaded ads, now leave out expired ads.
+- Fixed (Android, licensed version): `Reset()` did nothing when called before consent had been requested, for example with `initialiseConsentAtStartup: false`. It now clears the consent saved by earlier launches, so the form is shown again. `Reset()` is for testing only.
 
 ## 2.6.2
 

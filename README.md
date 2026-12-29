@@ -2,8 +2,8 @@
 # MauiMTAdmob
 
 #### Package name: Plugin.MauiMTAdmob
-#### Latest version: 3.2.0 ([what's new](CHANGELOG.md)) - **[why an ad failed](#why-an-ad-failed-320), the same on Android and iOS**; from 3.1, **support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show app promos, of your other apps or other developers' apps ([see below](#empty-banners-show-app-promos-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
-#### 2.x line: 2.6.2 (legacy Google Mobile Ads SDK on Android), still maintained
+#### Latest version: 3.3.0 ([what's new](CHANGELOG.md)) - **[keeps your full-screen ads ready](#keep-an-ad-ready-330)**: they expire after an hour; from 3.2, [why an ad failed](#why-an-ad-failed-320), the same on Android and iOS; from 3.1, **support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show app promos, of your other apps or other developers' apps ([see below](#empty-banners-show-app-promos-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
+#### 2.x line: 2.6.3 (legacy Google Mobile Ads SDK on Android), still maintained
 #### Nuget link: https://www.nuget.org/packages/Plugin.MauiMTAdmob/
 #### Guide: https://hightouchinnovation.com/MMTAdmobGuide
 #### To buy the license visit https://hightouchinnovation.com/MMTAdmob
@@ -92,7 +92,7 @@ From the command line, `dotnet build -p:BeeAppieAppKey=bak_test_…` does the sa
 
 If you are looking for the Xamarin version of this plugin, you can visit: [MTAdmob](https://github.com/marcojak/MTAdmob)
 
-## Current Status (Version 3.2.0)
+## Current Status (Version 3.3.0)
 
 |                       | **Android** | **iOS** | **Windows** | **Mac** |
 |-----------------------|:-------------:|:---------:|:---------:|:---------:|
@@ -127,6 +127,23 @@ If you are looking for the Xamarin version of this plugin, you can visit: [MTAdm
 |  				  | 						   | OnUserEarnedReward   | OnUserEarnedReward||
 
 *Only supported on iOS
+
+## Keep an ad ready (3.3.0)
+Google's interstitial, rewarded and rewarded interstitial ads can't be shown an hour after loading. Players of a long
+session, or coming back to your app later, would find none. Ask the plugin to replace them in time:
+
+```csharp
+CrossMauiMTAdmob.Current.AutoRefreshExpiringAds = true;
+```
+
+* A loaded ad is replaced after 55 minutes, or on return to the app if it got old in the background. The old one stays
+  available until its replacement arrives.
+* If no replacement comes (offline, no fill), it is asked for again after 30 seconds, then longer, up to every 10 minutes.
+  `IsInterstitialLoaded()`, `IsRewardedLoaded()` and the like are false once the old ad has expired.
+* Only ads you loaded are replaced: load the first one, and the next after one is shown, as usual.
+* `OnInterstitialLoaded` / `OnRewardedLoaded` are raised for a replacement only if the old ad had expired meanwhile.
+* It is off by default because it makes ad requests of its own, about one an hour for each ad left unshown, which lowers
+  the show rate in your AdMob reports a little.
 
 ## Why an ad failed (3.2.0)
 Every failure event (`AdsFailedToLoad`, `OnInterstitialFailedToLoad`, `OnRewardedFailedToShow`, ...) says why in
