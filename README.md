@@ -21,6 +21,8 @@ The license will help me to continue updating and supporting this plugin, adding
 Every banner AdMob can't fill is a spot in front of a real user, going to waste. With [BeeAppie](https://beeappie.com),
 MTAdmob puts it to work: the empty slot promotes **your own apps**, and each tap opens your store page.
 
+**I use it to cross-promote my own apps, and it works really well.**
+
 <img src="docs/beeappie-promo-in-empty-banner.gif" width="300" alt="The sample's BeeAppie promos page: the AdMob banner fails and a BeeAppie promo of another app takes its slot">
 
 * **Grow your apps with the users you already have.** Launching a new app? Show it in all your others from day one, with no ad budget.
@@ -29,7 +31,7 @@ MTAdmob puts it to work: the empty slot promotes **your own apps**, and each tap
 * **Run it from the dashboard.** Launch, change or stop a promo in seconds, with no app update, and watch the views and taps come in.
 * **Private by design.** Promos send no user, device or advertising ID, so they need no consent.
 
-**[Create your free BeeAppie account](https://beeappie.com/?utm_source=mtadmob&utm_medium=readme)** and [set it up in three steps](#empty-banners-show-app-promos-with-beeappie-310). Start with one app for free; the Starter plan promotes up to three.
+**[Create your free BeeAppie account](https://beeappie.com/?utm_source=mtadmob&utm_medium=readme)** and [set it up in three steps](#empty-banners-show-app-promos-with-beeappie-310). Got two or three apps? The Starter plan has them all promoting each other.
 
 ### One SDK for everything after launch
 Cross-promotion is only the start. The same BeeAppie account gives your MAUI app:
@@ -215,10 +217,9 @@ From 3.1.0, when AdMob can't fill a banner (no fill, no network, a wrong ad unit
 [BeeAppie](https://beeappie.com) instead of staying empty. It works with the free and the licensed version of the plugin.
 
 * **Your other apps** in every empty banner, linking to their store pages.
-* **The promo network, if you join it:** show other developers' promos to earn credits, and your credits show your app in theirs. Works with a single app too.
 * **Control from the dashboard**: choose which promos show, leave some out or turn them off, with no app update.
 * **Views and taps counted** for each promo.
-* **Clearly labelled**: "Also by us" for your apps, "Sponsored" for network promos, at the slot's height, never styled like a Google ad.
+* **Clearly labelled**: "Also by us", at the slot's height, never styled like a Google ad.
 
 Set it up:
 1. Create an account at [beeappie.com](https://beeappie.com), add your apps and copy the app key of the app with the banners.
