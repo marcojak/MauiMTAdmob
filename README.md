@@ -2,7 +2,7 @@
 # MauiMTAdmob
 
 #### Package name: Plugin.MauiMTAdmob
-#### Latest version: 3.3.0 ([what's new](CHANGELOG.md)) - **[keeps your full-screen ads ready](#keep-an-ad-ready-330)**: they expire after an hour; from 3.2, [why an ad failed](#why-an-ad-failed-320), the same on Android and iOS; from 3.1, **support for [BeeAppie](https://beeappie.com)**: banner slots AdMob can't fill now show app promos, of your other apps or other developers' apps ([see below](#empty-banners-show-app-promos-with-beeappie-310)); Android on the Google Mobile Ads Next-Gen SDK
+#### Latest version: 3.3.0 ([what's new](CHANGELOG.md)) - **[keeps your full-screen ads ready](#keep-an-ad-ready-330)**: they expire after an hour; from 3.2, [why an ad failed](#why-an-ad-failed-320), the same on Android and iOS; from 3.1, **cross-promotion with [BeeAppie](https://beeappie.com)**: the banners AdMob leaves empty now bring downloads to your apps ([see how](#turn-empty-ad-slots-into-downloads)); Android on the Google Mobile Ads Next-Gen SDK
 #### 2.x line: 2.6.3 (legacy Google Mobile Ads SDK on Android), still maintained
 #### Nuget link: https://www.nuget.org/packages/Plugin.MauiMTAdmob/
 #### Guide: https://hightouchinnovation.com/MMTAdmobGuide
@@ -16,6 +16,35 @@ The license will help me to continue updating and supporting this plugin, adding
 **App Open Ads and Native Ads are available only in the licensed version**
 **The licensed version allows to preload multiple ads and show them when you prefer**
 
+
+## Turn empty ad slots into downloads
+Every banner AdMob can't fill is a spot in front of a real user, going to waste. With [BeeAppie](https://beeappie.com),
+MTAdmob puts it to work: the empty slot promotes **your own apps**, and each tap opens your store page.
+
+<img src="docs/beeappie-promo-in-empty-banner.gif" width="300" alt="The sample's BeeAppie promos page: the AdMob banner fails and a BeeAppie promo of another app takes its slot">
+
+* **Grow your apps with the users you already have.** Launching a new app? Show it in all your others from day one, with no ad budget.
+* **AdMob always comes first.** Promos only take the slots it leaves empty, so your ad revenue stays yours.
+* **Two lines of code.** Every `MTAdView` in your app is covered, and your pages don't change.
+* **Run it from the dashboard.** Launch, change or stop a promo in seconds, with no app update, and watch the views and taps come in.
+* **Private by design.** Promos send no user, device or advertising ID, so they need no consent.
+
+**[Create your free BeeAppie account](https://beeappie.com/?utm_source=mtadmob&utm_medium=readme)** and [set it up in three steps](#empty-banners-show-app-promos-with-beeappie-310). Start with one app for free; the Starter plan promotes up to three.
+
+### One SDK for everything after launch
+Cross-promotion is only the start. The same BeeAppie account gives your MAUI app:
+
+* **Crash reports** with the steps that led to each crash, so you fix it before the bad reviews arrive
+* **Push notifications**, sent by you or automatically, that bring users back
+* **Support chat** inside your app, answered from your dashboard
+* **Analytics** that show what people really use
+* **Remote config and feature flags**, to change your app without a release
+* **Leaderboards, achievements, polls and announcements**, with ready-made MAUI pages
+
+One SDK, one dashboard, no server to build. Still sending crashes to App Center? It closes in March 2027:
+[move to BeeAppie in a few lines](https://beeappie.com/guides/moving-from-app-center?utm_source=mtadmob&utm_medium=readme).
+
+**[See BeeAppie for .NET MAUI](https://beeappie.com/for/maui?utm_source=mtadmob&utm_medium=readme)**
 
 ## Requirements
 - .NET 10 (version 2.5.0 and later). If you are still on .NET 9, use version 2.4.0.
@@ -182,19 +211,14 @@ iOS), and `ErrorMessage` a technical text for your logs, not for your users. New
 ones you don't handle like `Unknown`.
 
 ## Empty banners: show app promos with BeeAppie (3.1.0)
-When AdMob can't fill a banner (no fill, no network, a wrong ad unit), the slot normally stays empty: space on
-screen that earns nothing. From 3.1.0, MTAdmob supports [BeeAppie](https://beeappie.com), and that empty slot
-shows an app promo instead. You create and change the promos from the BeeAppie dashboard,
-without updating your app. It works with the free and the licensed version of the plugin.
+From 3.1.0, when AdMob can't fill a banner (no fill, no network, a wrong ad unit), the slot shows an app promo from
+[BeeAppie](https://beeappie.com) instead of staying empty. It works with the free and the licensed version of the plugin.
 
-<img src="docs/beeappie-promo-in-empty-banner.gif" width="300" alt="The sample's BeeAppie promos page: the AdMob banner fails and a BeeAppie promo of another app takes its slot">
-
-* **Promos of your other apps** in every empty banner, linking to their store pages.
+* **Your other apps** in every empty banner, linking to their store pages.
 * **The promo network, if you join it:** show other developers' promos to earn credits, and your credits show your app in theirs. Works with a single app too.
-* **Control from the dashboard**: choose which promotions show, leave some out or turn them off, with no app update.
-* **Views and taps counted** for each promotion.
+* **Control from the dashboard**: choose which promos show, leave some out or turn them off, with no app update.
+* **Views and taps counted** for each promo.
 * **Clearly labelled**: "Also by us" for your apps, "Sponsored" for network promos, at the slot's height, never styled like a Google ad.
-* **No consent needed**: promotions send no user, device or advertising ID and store nothing on the device.
 
 Set it up:
 1. Create an account at [beeappie.com](https://beeappie.com), add your apps and copy the app key of the app with the banners.
@@ -211,12 +235,21 @@ builder
 
 That's all: every `MTAdView` now falls back to BeeAppie, and your pages don't change. `UseFallback="False"` keeps
 one banner AdMob only. Use the test key (`bak_test_…`) in debug builds: test promotions are marked "Test" and
-don't count. Full guide: [Promos in empty AdMob banners](https://beeappie.com/docs/admob). Read more: [Empty AdMob banners in .NET MAUI? Fill them with app promos instead](https://www.hightouchinnovation.com/blog/maui-empty-admob-banners).
+don't count. Full guide: [BeeAppie.Maui.MTAdmob](https://www.nuget.org/packages/BeeAppie.Maui.MTAdmob#readme-body-tab). Read more: [Empty AdMob banners in .NET MAUI? Fill them with app promos instead](https://www.hightouchinnovation.com/blog/maui-empty-admob-banners).
 
 How it works: the AdMob view is destroyed while the promotion shows (nothing is requested out of sight), the
 slot keeps a fixed height, and a fresh AdMob view is tried after 60 s, then 2 and 5 min, only while the banner
 is on screen and the app is in the foreground. AdMob ads always come first. From 3.1.1 promos also fill the
 slot when consent couldn't be gathered (licensed version), for example when an ad blocker stops Google's consent server.
+
+**Full-screen promos too.** When no interstitial is ready, show a promo at the same natural break:
+
+```csharp
+if (CrossMauiMTAdmob.Current.IsInterstitialLoaded())
+    CrossMauiMTAdmob.Current.ShowInterstitial();
+else
+    await BeeAppieUI.ShowFullscreenPromoAsync();
+```
 
 The sample app shows it: build it with your BeeAppie test key (see [Sample](#sample)).
 
